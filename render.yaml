@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: flowdesk
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_PIN
+        generateValue: false
+        value: "1234"
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: flowdesk-data
+      mountPath: /var/data
+      sizeGB: 1
